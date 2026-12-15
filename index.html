@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="ko">
 <head>
@@ -35,18 +38,28 @@
     <section class="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">프로젝트</h2>
       <ul>
+        {%- comment %} 목록은 _data/projects.yml에서 고칩니다. {% endcomment %}
+        {%- for p in site.data.projects %}
+        {%- assign link = p.url | default: p.repo %}
         <li class="project">
-          <img class="project-icon" src="assets/rhwp-studio-logo.svg" alt="" width="56" height="56">
+          <img class="project-icon" src="{{ p.icon | default: 'assets/dungjiworks-logo.svg' }}" alt="" width="56" height="56">
           <div class="project-body">
-            <h3><a href="https://dungjiworks.github.io/rhwpstudio/">RHWP STUDIO</a></h3>
-            <p>한컴오피스 없이 HWP, HWPX 문서를 열어 보고 고치는 프로그램입니다. 문서는 내 컴퓨터 밖으로 나가지 않습니다.</p>
-            <p class="project-meta">macOS, Windows용. MIT 라이선스.</p>
+            <h3><a href="{{ link }}">{{ p.name | escape }}</a></h3>
+            <p>{{ p.description | escape }}</p>
+            {%- if p.meta %}
+            <p class="project-meta">{{ p.meta | escape }}</p>
+            {%- endif %}
           </div>
           <div class="project-links">
-            <a class="button" href="https://dungjiworks.github.io/rhwpstudio/">내려받기</a>
-            <a href="https://github.com/dungjiworks/rhwpstudio">GitHub</a>
+            {%- if p.button %}
+            <a class="button" href="{{ link }}">{{ p.button | escape }}</a>
+            {%- endif %}
+            {%- if p.repo %}
+            <a href="{{ p.repo }}">GitHub</a>
+            {%- endif %}
           </div>
         </li>
+        {%- endfor %}
         <li class="project project-next">
           <svg class="project-icon" viewBox="0 0 56 56" aria-hidden="true">
             <path d="M28 6C35 6 40 16 40 25C40 33 35 38 28 38C21 38 16 33 16 25C16 16 21 6 28 6Z" transform="translate(0 6)" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
