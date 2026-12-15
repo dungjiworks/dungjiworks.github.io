@@ -1,0 +1,251 @@
+/* 둥지공방 첫 페이지. 색은 로고와 같다: 남색, 주황, 금색, 한지색. */
+
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("assets/fonts/GowunBatang-Bold.title.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --hanji: #fbf6ea;
+  --paper: #fffcf4;
+  --namsaek: #1b3a6b;
+  --ink: #172a48;
+  --muted: #4d5a72;
+  --juhwang: #e8731a;
+  --geum: #edbe4f;
+  --rule: #e4d8bf;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hanji);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--namsaek);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--namsaek);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.page {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+}
+
+main.page {
+  flex: 1;
+  padding-top: clamp(3rem, 12vh, 7.5rem);
+  padding-bottom: 4rem;
+}
+
+/* 소개 */
+
+.intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2.25rem);
+  align-items: center;
+}
+
+.intro-logo {
+  width: clamp(88px, 16vw, 128px);
+  height: auto;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+h1 {
+  color: var(--namsaek);
+  font-family: "Gowun Batang", AppleMyungjo, Batang, serif;
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.handle {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.lead {
+  max-width: 30em;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+/* 프로젝트: 하나하나가 둥지의 알 */
+
+.projects {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--juhwang);
+  color: var(--namsaek);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.projects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+img.project-icon {
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.project h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.project h3 a {
+  text-decoration: none;
+}
+
+.project h3 a:hover {
+  text-decoration: underline;
+}
+
+.project-body p {
+  margin-top: 0.3rem;
+  max-width: 34em;
+}
+
+.project-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  background: var(--namsaek);
+  color: var(--hanji);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+/* 아직 깨어나지 않은 알 */
+
+.project-next {
+  align-items: center;
+  color: var(--muted);
+}
+
+.project-next .project-icon {
+  color: var(--juhwang);
+}
+
+.project-next .project-body p {
+  margin-top: 0;
+}
+
+/* 바닥 */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .project-links {
+    grid-column: 2;
+  }
+}

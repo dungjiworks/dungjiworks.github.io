@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>dungjiworks</title>
+  <!-- 둥지에서 알(프로젝트)이 깨어난다. 알 곡선은 RHWP STUDIO·rhwp 로고와 같다. -->
+  <rect width="512" height="512" fill="#FBF6EA"/>
+  <defs>
+    <path id="egg" d="M256 52C320 52 362 138 362 210C362 276 315 320 256 320C197 320 150 276 150 210C150 138 192 52 256 52Z"/>
+    <!-- 둥지: 엮은 가지 네 줄. 끝을 조금씩 어긋나게 둔다. -->
+    <path id="strand1" d="M92 262Q256 294 422 260"/>
+    <path id="strand2" d="M110 312Q256 342 410 308"/>
+    <path id="strand3" d="M140 360Q256 386 378 356"/>
+    <path id="strand4" d="M188 402Q256 418 330 400"/>
+  </defs>
+  <g stroke="#FBF6EA" stroke-width="16" paint-order="stroke" stroke-linejoin="round">
+    <!-- 뒤의 두 알: 앞으로 올릴 프로젝트 -->
+    <use href="#egg" fill="#E8731A" transform="translate(158 134) scale(0.54) translate(-256 -52)"/>
+    <use href="#egg" fill="#1B3A6B" transform="translate(354 134) scale(0.54) translate(-256 -52)"/>
+    <!-- 가운데 알: rhwp의 알 -->
+    <use href="#egg" fill="#EDBE4F" transform="translate(256 78) scale(0.7) translate(-256 -52)"/>
+  </g>
+  <!-- 가지 둘레의 한지색 틈이 알과 둥지를 떼어 준다 -->
+  <g fill="none" stroke="#FBF6EA" stroke-width="50" stroke-linecap="round">
+    <use href="#strand1"/>
+  </g>
+  <g fill="none" stroke="#1B3A6B" stroke-width="36" stroke-linecap="round">
+    <use href="#strand1"/>
+    <use href="#strand2"/>
+    <use href="#strand3"/>
+    <use href="#strand4"/>
+  </g>
+</svg>
